@@ -92,6 +92,11 @@ version = 1
 # in Settings ▸ Apps ▸ SoundCraft ▸ Special access. Play restricts it to file-manager-class apps,
 # which does not apply to a sideloaded build. Save needs it too, to write outside the app's own
 # folder.
+# Loopback TCP control server (127.0.0.1:7986) for local AI agent / AntiGem MCP control.
+# Android requires android.permission.INTERNET even for localhost sockets.
+[[package.metadata.android.uses_permission]]
+name = "android.permission.INTERNET"
+
 [[package.metadata.android.uses_permission]]
 name = "android.permission.MANAGE_EXTERNAL_STORAGE"
 

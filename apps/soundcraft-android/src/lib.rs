@@ -96,6 +96,7 @@ use soundcraft_ui_egui::UiState;
 use soundcraft_ui_egui::dialogs::Dialog;
 use soundcraft_ui_egui::{Services, SoundApp};
 
+mod control_server;
 mod file_picker;
 mod modifiers;
 mod prefs_watch;
@@ -335,6 +336,12 @@ pub fn android_main(app: winit::platform::android::activity::AndroidApp) {
             }
             // The egui menu bar, as on Windows and Linux; nothing on Android draws a system one.
             app.native_menu_bar = false;
+            let (control_rx, control_ok) =
+                control_server::start(control_server::DEFAULT_PORT, cc.egui_ctx.clone());
+            app = app.with_control(control_rx);
+            if control_ok {
+                log::info!("AI Control Server ready on 127.0.0.1:{}", control_server::DEFAULT_PORT);
+            }
             if let Some(rs) = &cc.wgpu_render_state {
                 log::info!("wgpu adapter: {:?}", rs.adapter.get_info());
             } else {
